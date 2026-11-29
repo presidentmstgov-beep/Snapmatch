@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff45c">
+  <title>Snapmatch</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- Вход / регистрация -->
+<div id="auth" class="auth hidden">
+  <form id="authForm" class="auth-card glass" autocomplete="on">
+    <img class="logo-big" src="logo.jpg" alt="Snapmatch" width="88" height="88">
+    <h1 class="wordmark">Snapmatch</h1>
+    <p class="tagline">Чаты, каналы и истории в одном месте</p>
+    <div class="seg" role="tablist">
+      <button type="button" class="on" data-mode="login">Вход</button>
+      <button type="button" data-mode="register">Регистрация</button>
+    </div>
+    <label class="reg-only hidden">Имя
+      <input id="fName" maxlength="40" autocomplete="name" placeholder="Как вас называть">
+    </label>
+    <label>Логин
+      <input id="fUser" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="латиница, цифры, _" required>
+    </label>
+    <label>Пароль
+      <input id="fPass" type="password" maxlength="128" autocomplete="current-password" placeholder="минимум 6 символов" required>
+    </label>
+    <p id="authNote" class="note hidden"></p>
+    <div id="authErr" class="err" role="alert"></div>
+    <button id="authBtn" class="primary" type="submit">Войти</button>
+  </form>
+</div>
+
+<!-- Приложение -->
+<div id="app" class="app hidden">
+  <aside class="side glass">
+    <header class="side-head">
+      <button id="meBtn" class="me-btn" aria-label="Профиль"></button>
+      <div class="brand"><img class="logo" src="logo.jpg" alt="" width="30" height="30"><span class="wordmark sm">Snapmatch</span></div>
+      <button id="newBtn" class="icon-btn solid" aria-label="Создать"></button>
+    </header>
+    <div class="search"><input id="search" type="search" placeholder="Поиск чатов и людей" autocomplete="off"></div>
+    <div id="stories" class="stories"></div>
+    <div id="filters" class="seg filters">
+      <button class="on" data-f="all">Все</button>
+      <button data-f="private">Личные</button>
+      <button data-f="group">Группы</button>
+      <button data-f="channel">Каналы</button>
+    </div>
+    <div id="list" class="list"></div>
+  </aside>
+
+  <main class="main">
+    <div id="conn" class="conn hidden">Нет соединения. Переподключаемся…</div>
+    <div id="empty" class="empty">
+      <img src="logo.jpg" alt="" width="120" height="120">
+      <div class="wordmark">Snapmatch</div>
+      <p>Выберите чат слева или найдите друзей по логину</p>
+    </div>
+    <section id="chat" class="chat hidden">
+      <header class="chat-head glass">
+        <button id="backBtn" class="icon-btn back" aria-label="Назад"></button>
+        <button id="headBtn" class="head-btn"><span id="chatAvatar"></span>
+          <span class="chat-title"><span id="chatName" class="name"></span><span id="chatStatus" class="status"></span></span>
+        </button>
+        <button id="infoBtn" class="icon-btn" aria-label="О чате"></button>
+      </header>
+      <div id="msgs" class="msgs"></div>
+      <div id="joinBar" class="bar-row hidden"><button id="joinBtn" class="primary wide">Подписаться на канал</button></div>
+      <div id="roBar" class="bar-row note hidden">Публикации в этом канале ведёт владелец</div>
+      <div id="bars" class="bars"></div>
+      <form id="composer" class="composer glass">
+        <button type="button" id="attachBtn" class="icon-btn" aria-label="Прикрепить фото"></button>
+        <input type="file" id="file" accept="image/*" hidden>
+        <textarea id="input" rows="1" maxlength="4000" placeholder="Сообщение" aria-label="Сообщение"></textarea>
+        <button id="sendBtn" class="send" type="submit" aria-label="Отправить"></button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div id="menu" class="popmenu glass hidden"></div>
+<div id="modal" class="modal hidden"><div id="sheet" class="sheet glass" role="dialog" aria-modal="true"></div></div>
+<div id="viewer" class="viewer hidden"></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
